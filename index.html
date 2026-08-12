@@ -1,1 +1,95 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>3keys 教材ダウンロード</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 共通ヘッダー（ログイン前後どちらでも常に表示） -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="https://3keys.jp/" class="logo-link" title="3keys" target="_blank" rel="noopener">
+        <img src="img/logo.png" alt="3keys" class="site-logo">
+      </a>
+      <div class="header-right">
+        <a href="https://3keys-oku.github.io/nigate-print/" class="header-link" target="_blank" rel="noopener">
+          にがてたいじプリント生成アプリ
+        </a>
+        <!-- 最初は非表示。ログイン成功時にJSで表示させる -->
+        <button id="logout-btn" hidden>ログアウト</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- メイン領域（ここだけが hidden で切り替わる） -->
+  <main class="site-main">
+
+    <!-- ▼ ログイン画面（最初はこれだけ表示） ▼ -->
+    <div id="login-screen" class="login-container">
+      <div class="login-box">
+        <h2>教材ダウンロードサイト</h2>
+        <p>IDとパスワードを入力してください</p>
+        <input type="text" id="login-id" placeholder="ID" autocomplete="username">
+        <input type="password" id="login-pw" placeholder="パスワード" autocomplete="current-password">
+        <button id="login-btn">ログイン</button>
+        <p id="login-error" class="error-msg" hidden>IDまたはパスワードが正しくありません</p>
+      </div>
+    </div>
+
+    <!-- ▼ メインコンテンツ（最初はhiddenで隠しておく） ▼ -->
+    <div id="main-content" hidden>
+      <nav class="tab-nav">
+        <button class="tab-btn active" data-target="panel-dropdown">
+          ① 目的の教材を直接探す
+        </button>
+        <button class="tab-btn" data-target="panel-table">
+          ② 教材の全体一覧から探す
+        </button>
+      </nav>
+
+      <section id="panel-dropdown" class="tab-panel active">
+        <p class="panel-desc">
+          教科・教材・学年の順に選択し、「プレビュー」または「フォルダを開く」を押してください
+        </p>
+        <div class="dropdown-area">
+          <select id="subject-select"><option value="">教科を選択</option></select>
+          <select id="unit-select" disabled><option value="">教材を選択</option></select>
+          <select id="grade-select" disabled><option value="">学年を選択</option></select>
+          <button id="preview-btn" disabled>プレビュー</button>
+          <button id="open-btn" disabled>フォルダを開く</button>
+        </div>
+      </section>
+
+      <section id="panel-table" class="tab-panel">
+        <p class="panel-desc">
+          <span class="legend-pink">■</span> 濃いピンクの教材名をクリックするとダウンロードできます
+        </p>
+        <div id="table-area"></div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- 共通フッター（ログイン前後どちらでも常に表示） -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="https://3keys.jp/" target="_blank" rel="noopener" class="footer-link">3keys.jp</a>
+        <span class="footer-sep">・</span>
+        <span class="footer-text">プライバシーポリシー</span>
+        <span class="footer-sep">・</span>
+        <span class="footer-text">利用規約</span>
+      </div>
+      <p class="footer-copy">&copy; 3keys All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
 
