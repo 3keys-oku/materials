@@ -415,6 +415,13 @@ body {
 /* ============================================================
    DROPDOWN PANEL (タブ①)
    ============================================================ */
+
+/* タブ①（panel-dropdown）の説明文のみをセンタリング */
+#panel-dropdown .panel-desc {
+  justify-content: center;
+  text-align: center;
+}
+
 /* index.html の dropdown-area クラス対応 */
 .dropdown-area {
   background: var(--white);
@@ -443,6 +450,8 @@ body {
   transition: border-color .18s;
   appearance: none;
   -webkit-appearance: none;
+     text-align: center;       /* ← 追加：閉じた状態・選択肢一覧のテキストを中央に */
+  text-align-last: center;  /* ← 追加：Firefox等で閉じた状態の表示を中央にするため */
 }
 .dropdown-area select:focus {
   border-color: var(--pink);
